@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 
 const categories = [
   {
@@ -52,20 +53,20 @@ export default function ProductCategories() {
             </p>
           </div>
 
-          <a
-            href="/products"
+          <Link
+            to="/products"
             className="font-semibold text-[#D5AD65] transition-colors hover:text-[#E5C58D]"
           >
             View All Products →
-          </a>
+          </Link>
         </div>
 
         {/* Category Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {categories.map((category) => (
-            <a
+            <Link
               key={category.id}
-              href="/products"
+              to="/products"
               className="group relative overflow-hidden rounded-2xl bg-slate-100"
             >
               <div className="aspect-[4/5] overflow-hidden">
@@ -94,7 +95,7 @@ export default function ProductCategories() {
                   </span>
                 </span>
               </div>
-            </a>
+            </Link>
           ))}
         </div>
 
