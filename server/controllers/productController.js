@@ -67,7 +67,39 @@ const getProductById = async (req, res) => {
 // Create product (Admin)
 const createProduct = async (req, res) => {
   try {
-    const product = await Product.create(req.body);
+    const {
+      name,
+      category,
+      shortDescription,
+      description,
+      image,
+      gallery,
+      specifications,
+      minimumOrderQuantity,
+      isFeatured,
+      isActive,
+    } = req.body;
+
+    // Validate main image
+    if (!image) {
+      return res.status(400).json({
+        success: false,
+        message: "Product image is required.",
+      });
+    }
+
+    const product = await Product.create({
+      name,
+      category,
+      shortDescription,
+      description,
+      image,
+      gallery,
+      specifications,
+      minimumOrderQuantity,
+      isFeatured,
+      isActive,
+    });
 
     res.status(201).json({
       success: true,
