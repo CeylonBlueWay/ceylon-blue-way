@@ -1,5 +1,5 @@
 
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
 
 import Home from "./pages/Home";
 import Products from "./pages/Products";
@@ -7,12 +7,20 @@ import About from "./pages/About";
 import Services from "./pages/Services";
 import Contact from "./pages/Contact";
 
-function AdminLogin() {
-  return <h1>Admin Login Page</h1>;
-}
+import AdminLogin from "./pages/AdminLogin";
+import AdminDashboard from "./pages/AdminDashboard";
 
-function AdminDashboard() {
-  return <h1>Admin Dashboard</h1>;
+import AddProduct from "./pages/AddProduct";
+import ManageProducts from "./pages/ManageProducts";
+import EditProduct from "./pages/EditProduct";
+
+import ManageInquiries from "./pages/ManageInquiries";
+
+// Protect admin dashboard
+function ProtectedRoute({ children }) {
+  const token = localStorage.getItem("adminToken");
+
+  return token ? children : <Navigate to="/admin/login" replace />;
 }
 
 function App() {
@@ -27,7 +35,51 @@ function App() {
 
       {/* Admin Pages */}
       <Route path="/admin/login" element={<AdminLogin />} />
-      <Route path="/admin/dashboard" element={<AdminDashboard />} />
+
+      <Route
+        path="/admin/dashboard"
+        element={
+          <ProtectedRoute>
+            <AdminDashboard />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/admin/products/add"
+        element={
+          <ProtectedRoute>
+            <AddProduct />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/admin/products"
+        element={
+          <ProtectedRoute>
+            <ManageProducts />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/admin/products/:id/edit"
+        element={
+          <ProtectedRoute>
+            <EditProduct />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/admin/inquiries"
+        element={
+          <ProtectedRoute>
+            <ManageInquiries />
+          </ProtectedRoute>
+        }
+      />
     </Routes>
   );
 }
