@@ -8,6 +8,7 @@ const connectDB = require("./config/db");
 const authRoutes = require("./routes/authRoutes");
 const productRoutes = require("./routes/productRoutes");
 const uploadRoutes = require("./routes/uploadRoutes");
+const inquiryRoutes = require("./routes/inquiryRoutes");
 
 
 const app = express();
@@ -36,6 +37,7 @@ app.use("/api", limiter);
 app.use("/api/auth", authRoutes);
 app.use("/api/products", productRoutes);
 app.use("/api/upload", uploadRoutes);
+app.use("/api/inquiries", inquiryRoutes);
 
 // Health check route
 app.get("/api/health", (req, res) => {
