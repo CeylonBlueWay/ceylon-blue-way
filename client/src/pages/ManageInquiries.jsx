@@ -1,15 +1,13 @@
 
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { ArrowLeft, RefreshCw, Mail, Phone } from "lucide-react";
+import { RefreshCw, Mail, Phone } from "lucide-react";
 import AdminPageBackground from "../components/layout/AdminPageBackground";
+import AdminPageHeader from "../components/layout/AdminPageHeader";
 
 const API_URL =
   import.meta.env.VITE_API_URL || "http://localhost:5000";
 
 function ManageInquiries() {
-  const navigate = useNavigate();
-
   const [inquiries, setInquiries] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -90,27 +88,16 @@ function ManageInquiries() {
 
   return (
     <AdminPageBackground>
-    <div className="min-h-screen p-6 md:p-10">
-      <div className="mx-auto max-w-7xl">
+    <div className="min-h-screen">
+      <AdminPageHeader
+        activePage="Inquiries"
+        title="Buyer Inquiries"
+        description="View and manage inquiries from potential buyers."
+      />
 
-        <button
-          onClick={() => navigate("/admin/dashboard")}
-          className="mb-6 flex items-center gap-2 text-sm font-medium text-slate-200/80 hover:text-[#D5AD65]"
-        >
-          <ArrowLeft size={18} />
-          Back to Dashboard
-        </button>
-
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <h1 className="text-3xl font-bold text-white">
-              Buyer Inquiries
-            </h1>
-            <p className="mt-2 text-sm text-slate-200/70">
-              View and manage inquiries from potential buyers.
-            </p>
-          </div>
-
+      <div className="mx-auto max-w-7xl p-5 sm:p-8">
+        <div className="mb-6 flex items-center justify-between">
+          <p className="text-sm text-slate-200/70">Inquiry management</p>
           <button
             onClick={fetchInquiries}
             className="flex items-center gap-2 rounded-lg border border-white/20 bg-[#102B46]/85 px-4 py-2.5 text-sm font-medium text-white transition hover:border-[#D5AD65] hover:text-[#D5AD65]"

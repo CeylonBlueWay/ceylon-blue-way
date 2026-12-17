@@ -72,13 +72,20 @@ function Navbar({ hideOnScroll = false }) {
             <Link
               key={link.name}
               to={link.path}
-              className={`text-base font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D5AD65] ${
+              className={`group relative rounded-md px-2 py-2 text-base font-medium transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D5AD65] focus-visible:ring-offset-2 focus-visible:ring-offset-[#102B46] ${
                 location.pathname === link.path
                   ? "font-bold text-[#D5AD65]"
-                  : "text-white/85 hover:text-[#E5C58D]"
+                  : "text-white/85 hover:bg-white/8 hover:text-[#E5C58D]"
               }`}
             >
-              {link.name}
+              <span>{link.name}</span>
+              <span
+                className={`absolute inset-x-2 -bottom-0.5 h-0.5 origin-left rounded-full bg-[#D5AD65] transition-transform duration-200 ${
+                  location.pathname === link.path
+                    ? "scale-x-100"
+                    : "scale-x-0 group-hover:scale-x-100"
+                }`}
+              />
             </Link>
           ))}
         </div>

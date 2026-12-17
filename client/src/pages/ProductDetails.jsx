@@ -1,8 +1,9 @@
 
 import { useEffect, useState } from "react";
-import { useParams, Link, useNavigate } from "react-router-dom";
-import { ArrowLeft, CheckCircle2, Send } from "lucide-react";
+import { useParams, useNavigate } from "react-router-dom";
+import { CheckCircle2, Send } from "lucide-react";
 import PageLayout from "../components/layout/PageLayout";
+import BackButton from "../components/layout/BackButton";
 
 const API_URL =
   import.meta.env.VITE_API_URL || "http://localhost:5000";
@@ -140,13 +141,11 @@ function ProductDetails() {
       <section className="min-h-screen px-6 py-12 text-white md:py-16">
         <div className="mx-auto max-w-7xl">
 
-        <Link
+        <BackButton
           to="/products"
-          className="mb-8 inline-flex items-center gap-2 text-sm text-slate-200 transition-colors hover:text-[#D5AD65]"
-        >
-          <ArrowLeft size={18} />
-          Back to Products
-        </Link>
+          label="Back to Products"
+          className="mb-8"
+        />
 
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1.08fr)_minmax(380px,0.92fr)]">
 

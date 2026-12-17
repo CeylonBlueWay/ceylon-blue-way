@@ -1,8 +1,9 @@
 
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { ArrowLeft, Upload, Plus, Trash2 } from "lucide-react";
+import { Upload, Plus, Trash2 } from "lucide-react";
 import AdminPageBackground from "../components/layout/AdminPageBackground";
+import BackButton from "../components/layout/BackButton";
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
@@ -179,14 +180,7 @@ function AddProduct() {
     <AdminPageBackground>
     <div className="min-h-screen">
       <header className="border-b border-white/10 bg-[#102B46]/75 px-5 py-5 text-white backdrop-blur-md sm:px-8">
-        <button
-          type="button"
-          onClick={() => navigate("/admin/dashboard")}
-          className="flex items-center gap-2 text-sm text-slate-200/75 hover:text-[#D5AD65]"
-        >
-          <ArrowLeft size={17} />
-          Back to Dashboard
-        </button>
+        <BackButton to="/admin/dashboard" label="Back to Dashboard" />
 
         <h1 className="mt-4 text-2xl font-bold text-white">
           Add New Product

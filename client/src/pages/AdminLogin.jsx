@@ -1,14 +1,16 @@
 
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { LockKeyhole, Mail, ArrowLeft, ShieldCheck } from "lucide-react";
+import { Eye, EyeOff, LockKeyhole, Mail, ShieldCheck } from "lucide-react";
 import AdminPageBackground from "../components/layout/AdminPageBackground";
+import BackButton from "../components/layout/BackButton";
 
 function AdminLogin() {
   const navigate = useNavigate();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
@@ -62,13 +64,11 @@ function AdminLogin() {
       <div className="flex min-h-screen items-center justify-center px-4 py-12">
         <div className="w-full max-w-md">
 
-          <button
-            onClick={() => navigate("/")}
-            className="mb-8 flex items-center gap-2 text-sm text-slate-200/80 transition hover:text-[#D5AD65]"
-          >
-            <ArrowLeft size={16} />
-            Back to website
-          </button>
+          <BackButton
+            to="/"
+            label="Back to website"
+            className="mb-8"
+          />
 
           <div className="rounded-2xl border border-white/15 bg-white p-8 shadow-2xl sm:p-10">
 
@@ -138,13 +138,23 @@ function AdminLogin() {
                   />
 
                   <input
-                    type="password"
+                    type={showPassword ? "text" : "password"}
                     required
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Enter your password"
-                    className="h-12 w-full rounded-lg border border-gray-200 pl-10 pr-4 outline-none transition focus:border-[#102B46] focus:ring-2 focus:ring-[#D5AD65]/40"
+                    className="h-12 w-full rounded-lg border border-gray-200 pl-10 pr-12 outline-none transition focus:border-[#102B46] focus:ring-2 focus:ring-[#D5AD65]/40"
                   />
+
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword((visible) => !visible)}
+                    className="absolute right-3 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-md text-gray-400 transition hover:bg-gray-100 hover:text-[#102B46] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D5AD65]"
+                    aria-label={showPassword ? "Hide password" : "Show password"}
+                    aria-pressed={showPassword}
+                  >
+                    {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                  </button>
                 </div>
               </div>
 

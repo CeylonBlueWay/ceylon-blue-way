@@ -1,16 +1,14 @@
 import { useEffect, useState } from "react";
 import {
-  LayoutDashboard,
   Package,
   MessageSquare,
   Plus,
-  LogOut,
-  Globe,
   TrendingUp,
 } from "lucide-react";
 
 import { useNavigate } from "react-router-dom";
 import AdminPageBackground from "../components/layout/AdminPageBackground";
+import AdminPageHeader from "../components/layout/AdminPageHeader";
 
 function AdminDashboard() {
   const navigate = useNavigate();
@@ -66,123 +64,18 @@ function AdminDashboard() {
     fetchDashboardStats();
   }, []);
 
-  const handleLogout = () => {
-    localStorage.removeItem("adminToken");
-    navigate("/admin/login");
-  };
-
-  const menuItems = [
-    {
-      name: "Dashboard",
-      icon: LayoutDashboard,
-      active: true,
-      path: "/admin/dashboard",
-    },
-    {
-      name: "Products",
-      icon: Package,
-      active: false,
-      path: "/admin/products",
-    },
-    {
-      name: "Inquiries",
-      icon: MessageSquare,
-      active: false,
-      path: "/admin/inquiries",
-    },
-  ];
-
   return (
     <AdminPageBackground>
-    <div className="flex min-h-screen">
-
-      {/* Sidebar */}
-      <aside className="hidden w-64 flex-col bg-[#102B46]/95 text-white md:flex">
-
-        <div className="border-b border-white/10 p-6">
-          <h1 className="text-lg font-bold">
-            CEYLON <span className="text-[#D5AD65]">BLUE WAY</span>
-          </h1>
-          <p className="text-xs text-white/50 tracking-widest mt-1">
-            ADMINISTRATION
-          </p>
-        </div>
-
-        <nav className="flex-1 p-4 space-y-2">
-          {menuItems.map((item) => {
-            const Icon = item.icon;
-
-            return (
-              <button
-                key={item.name}
-                onClick={() => navigate(item.path)}
-                className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm transition ${
-                  item.active
-                    ? "bg-[#D5AD65] text-[#102B46]"
-                    : "text-white/70 hover:bg-white/10 hover:text-[#E5C58D]"
-                }`}
-              >
-                <Icon size={19} />
-                {item.name}
-              </button>
-            );
-          })}
-        </nav>
-
-        <div className="border-t border-white/10 p-4">
-          <button
-            onClick={handleLogout}
-            className="flex w-full items-center gap-3 px-4 py-3 text-sm text-white/70 transition hover:text-[#E5C58D]"
-          >
-            <LogOut size={19} />
-            Logout
-          </button>
-        </div>
-      </aside>
-
-      {/* Main Content */}
-      <main className="flex-1 min-w-0">
-
-        {/* Top Navbar */}
-        <header className="flex h-20 items-center justify-between border-b border-white/10 bg-[#102B46]/75 px-5 text-white backdrop-blur-md sm:px-8">
-
-          <div>
-            <h2 className="text-xl font-bold text-white">
-              Dashboard
-            </h2>
-            <p className="mt-1 text-xs text-slate-200/70">
-              Welcome to your administration panel.
-            </p>
-          </div>
-
-          <div className="flex items-center gap-3">
-            <a
-              href="/"
-              target="_blank"
-              rel="noreferrer"
-              className="hidden items-center gap-2 text-sm text-slate-200/80 hover:text-[#D5AD65] sm:flex"
-            >
-              <Globe size={17} />
-              View Website
-            </a>
-
-            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#D5AD65] font-bold text-[#102B46]">
-              A
-            </div>
-          </div>
-        </header>
+    <div className="min-h-screen">
+      <main className="min-w-0">
+        <AdminPageHeader
+          activePage="Dashboard"
+          title="Dashboard"
+          description="Here is what's happening with your export business."
+        />
 
         {/* Dashboard Content */}
-        <div className="p-5 sm:p-8">
-
-          <div className="mb-8">
-            <h3 className="text-lg font-bold text-white">
-              Overview
-            </h3>
-            <p className="mt-1 text-sm text-slate-200/70">
-              Here is what's happening with your export business.
-            </p>
-          </div>
+        <div className="px-5 pb-8 sm:px-8">
 
           {/* Statistics */}
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
@@ -254,7 +147,10 @@ function AdminDashboard() {
                 </p>
               </button>
 
-              <button className="rounded-xl border border-gray-200 bg-white p-6 text-left transition hover:border-[#D5AD65] hover:shadow-sm">
+              <button
+                onClick={() => navigate("/admin/inquiries")}
+                className="rounded-xl border border-gray-200 bg-white p-6 text-left transition hover:border-[#D5AD65] hover:shadow-sm"
+              >
                 <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-lg bg-[#F3E8D2] text-[#9A6A1F]">
                   <MessageSquare size={22} />
                 </div>

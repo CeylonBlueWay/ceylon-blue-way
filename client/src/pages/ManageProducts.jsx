@@ -2,7 +2,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
-  ArrowLeft,
   Plus,
   Package,
   Pencil,
@@ -10,6 +9,7 @@ import {
   RefreshCw,
 } from "lucide-react";
 import AdminPageBackground from "../components/layout/AdminPageBackground";
+import AdminPageHeader from "../components/layout/AdminPageHeader";
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
@@ -76,35 +76,11 @@ function ManageProducts() {
   return (
     <AdminPageBackground>
     <div className="min-h-screen">
-
-      <header className="border-b border-white/10 bg-[#102B46]/75 px-5 py-5 text-white backdrop-blur-md sm:px-8">
-        <button
-          onClick={() => navigate("/admin/dashboard")}
-          className="flex items-center gap-2 text-sm text-slate-200/75 hover:text-[#D5AD65]"
-        >
-          <ArrowLeft size={17} />
-          Back to Dashboard
-        </button>
-
-        <div className="flex flex-wrap items-center justify-between gap-4 mt-4">
-          <div>
-            <h1 className="text-2xl font-bold text-white">
-              Manage Products
-            </h1>
-            <p className="mt-1 text-sm text-slate-200/70">
-              View and manage your export product catalogue.
-            </p>
-          </div>
-
-          <button
-            onClick={() => navigate("/admin/products/add")}
-            className="flex items-center gap-2 rounded-lg bg-[#D5AD65] px-4 py-3 text-sm font-medium text-[#102B46] transition hover:bg-[#E5C58D]"
-          >
-            <Plus size={18} />
-            Add Product
-          </button>
-        </div>
-      </header>
+      <AdminPageHeader
+        activePage="Products"
+        title="Manage Products"
+        description="View and manage your export product catalogue."
+      />
 
       <main className="max-w-7xl mx-auto p-5 sm:p-8">
 
@@ -115,6 +91,13 @@ function ManageProducts() {
               {products.length}
             </h2>
           </div>
+          <button
+            onClick={() => navigate("/admin/products/add")}
+            className="flex items-center gap-2 rounded-lg bg-[#D5AD65] px-4 py-3 text-sm font-medium text-[#102B46] transition hover:bg-[#E5C58D]"
+          >
+            <Plus size={18} />
+            Add Product
+          </button>
 
           <button
             onClick={fetchProducts}
