@@ -37,6 +37,26 @@ const getProducts = async (req, res) => {
   }
 };
 
+// Get all products (Admin)
+const getAllProductsAdmin = async (req, res) => {
+  try {
+    const products = await Product.find().sort({
+      createdAt: -1,
+    });
+
+    res.status(200).json({
+      success: true,
+      count: products.length,
+      products,
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: "Failed to fetch all products.",
+    });
+  }
+};
+
 // Get single product (Public)
 const getProductById = async (req, res) => {
   try {
@@ -172,6 +192,7 @@ const deleteProduct = async (req, res) => {
 
 module.exports = {
   getProducts,
+  getAllProductsAdmin,
   getProductById,
   createProduct,
   updateProduct,

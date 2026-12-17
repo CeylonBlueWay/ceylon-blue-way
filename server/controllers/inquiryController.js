@@ -63,14 +63,7 @@ const updateInquiryStatus = async (req, res) => {
   try {
     const { status } = req.body;
 
-    const inquiry = await Inquiry.findByIdAndUpdate(
-      req.params.id,
-      { status },
-      {
-        new: true,
-        runValidators: true,
-      }
-    );
+    const inquiry = await Inquiry.findById(req.params.id);
 
     if (!inquiry) {
       return res.status(404).json({
@@ -78,6 +71,24 @@ const updateInquiryStatus = async (req, res) => {
         message: "Inquiry not found.",
       });
     }
+
+    const allowedNextStatus = {
+      New: "Contacted",
+      Contacted: "Completed",
+      Completed: null,
+    };
+
+    if (status !== inquiry.status) {
+      if (allowedNextStatus[inquiry.status] !== status) {
+        return res.status(400).json({
+          success: false,
+          message: "Inquiry status can only move forward: New → Contacted → Completed.",
+        });
+      }
+    }
+
+    inquiry.status = status;
+    await inquiry.save();
 
     res.status(200).json({
       success: true,

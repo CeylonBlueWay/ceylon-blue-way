@@ -5,8 +5,8 @@ import WhyChooseUs from "../components/home/WhyChooseUs";
 import HowItWorks from "../components/home/HowItWorks";
 import AboutUs from "../components/home/AboutUs";
 import ExportCTA from "../components/home/ExportCTA";
-import Footer from "../components/home/Footer";
 import Hero from "../components/home/Hero";
+import WhatsAppWidget from "../components/layout/WhatsAppWidget";
 
 const slides = [
   { label: "Welcome", content: <Hero /> },
@@ -68,9 +68,9 @@ function Home() {
               </div>
             ))}
           </div>
-          <Footer />
         </div>
       </div>
+      <WhatsAppWidget />
     </main>
   );
 }

@@ -1,11 +1,11 @@
 import Navbar from "./Navbar";
-import Footer from "../home/Footer";
+import WhatsAppWidget from "./WhatsAppWidget";
 
-function PageLayout({ children }) {
+function PageLayout({ children, hideNavOnScroll = false }) {
   return (
     <main className="min-h-screen">
       <div
-        className="relative isolate min-h-screen bg-cover bg-center bg-no-repeat"
+        className="relative isolate min-h-screen bg-fixed bg-cover bg-center bg-no-repeat"
         style={{ backgroundImage: "url('/images/background.jpeg')" }}
       >
         <div
@@ -13,11 +13,11 @@ function PageLayout({ children }) {
           className="pointer-events-none absolute inset-0 bg-[#102B46]/75 backdrop-blur-sm"
         />
         <div className="relative z-10">
-          <Navbar />
+          <Navbar hideOnScroll={hideNavOnScroll} />
           {children}
-          <Footer />
         </div>
       </div>
+      <WhatsAppWidget />
     </main>
   );
 }

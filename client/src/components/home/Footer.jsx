@@ -16,10 +16,10 @@ const quickLinks = [
 ];
 
 const products = [
-  "Coconut Products",
-  "Rubber Products",
-  "Ceylon Cinnamon",
-  "Sri Lankan Spices",
+  "Coconut-Based Products",
+  "Rubber & Industrial Products",
+  "Ceylon Cinnamon Products",
+  "Spices & Agricultural Products",
 ];
 
 export default function Footer() {

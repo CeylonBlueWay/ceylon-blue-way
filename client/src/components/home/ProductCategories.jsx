@@ -1,37 +1,76 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
 const categories = [
   {
     id: 1,
-    name: "Coconut Products",
+    name: "Coconut-Based Products",
     description: "Premium coconut-based products sourced from Sri Lanka.",
     image: "/images/coconut.jpg",
-    count: "Explore Products",
   },
   {
     id: 2,
-    name: "Rubber Products",
+    name: "Rubber & Industrial Products",
     description: "Quality natural rubber and industrial rubber products.",
     image: "/images/rubber.jpg",
-    count: "Explore Products",
   },
   {
     id: 3,
-    name: "Ceylon Cinnamon",
+    name: "Ceylon Cinnamon Products",
     description: "Authentic Ceylon cinnamon with exceptional quality.",
     image: "/images/cinnamon.jpg",
-    count: "Explore Products",
   },
   {
     id: 4,
-    name: "Spices",
+    name: "Spices & Agricultural Products",
     description: "Aromatic and premium spices from Sri Lanka.",
     image: "/images/spices.jpeg",
-    count: "Explore Products",
   },
 ];
 
 export default function ProductCategories() {
+  const [productCounts, setProductCounts] = useState({});
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    const fetchProducts = async () => {
+      try {
+        const response = await fetch(`${API_URL}/api/products`, {
+          signal: controller.signal,
+        });
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.message || "Failed to fetch products");
+        }
+
+        const products = Array.isArray(data.products) ? data.products : [];
+        const counts = {};
+
+        categories.forEach((category) => {
+          counts[category.name] = products.filter(
+            (product) => product.category === category.name
+          ).length;
+        });
+
+        setProductCounts(counts);
+      } catch (error) {
+        if (error.name !== "AbortError") {
+          console.error("Product category error:", error);
+        }
+      }
+    };
+
+    fetchProducts();
+
+    return () => controller.abort();
+  }, []);
+
+
+
   return (
     <section className="py-20 text-white">
       <div className="max-w-7xl mx-auto px-6">
@@ -66,7 +105,7 @@ export default function ProductCategories() {
           {categories.map((category) => (
             <Link
               key={category.id}
-              to="/products"
+              to={`/products?category=${encodeURIComponent(category.name)}`}
               className="group relative overflow-hidden rounded-2xl bg-slate-100"
             >
               <div className="aspect-[4/5] overflow-hidden">
@@ -89,7 +128,7 @@ export default function ProductCategories() {
                 </p>
 
                 <span className="inline-flex items-center gap-2 text-sm font-semibold">
-                  {category.count}
+                  {productCounts[category.name] ?? 0} Products Available
                   <span className="transition-transform duration-300 group-hover:translate-x-2">
                     →
                   </span>

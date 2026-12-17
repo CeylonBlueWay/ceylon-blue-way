@@ -2,15 +2,19 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ArrowLeft, Upload, Plus, Trash2 } from "lucide-react";
+import AdminPageBackground from "../components/layout/AdminPageBackground";
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+
+const normalizeQuantity = (value) =>
+  String(value).trim().replace(/\s*(kg)$/i, "").trim();
 
 function AddProduct() {
   const navigate = useNavigate();
 
   const [form, setForm] = useState({
     name: "",
-    category: "Coconut Products",
+    category: "",
     shortDescription: "",
     description: "",
     minimumOrderQuantity: "",
@@ -84,6 +88,22 @@ function AddProduct() {
       return;
     }
 
+    if (!form.name.trim() || form.name.trim().length < 2) {
+      setError("Product Name must contain at least 2 characters.");
+      return;
+    }
+
+    if (!form.category) {
+      setError("Please choose a product category.");
+      return;
+    }
+
+    const quantity = Number(normalizeQuantity(form.minimumOrderQuantity));
+    if (!form.minimumOrderQuantity || !Number.isFinite(quantity) || quantity <= 0) {
+      setError("Minimum Order Quantity must be greater than 0.");
+      return;
+    }
+
     if (images.length === 0) {
       setError("Please select at least one product image.");
       return;
@@ -120,6 +140,9 @@ function AddProduct() {
 
       const productData = {
         ...form,
+        minimumOrderQuantity: form.minimumOrderQuantity
+          ? `${normalizeQuantity(form.minimumOrderQuantity)} Kg`
+          : "",
         image: uploadedUrls[0],
         gallery: uploadedUrls.slice(1),
         specifications: specifications.filter(
@@ -153,21 +176,22 @@ function AddProduct() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f7f8f6]">
-      <header className="bg-white border-b border-gray-200 px-5 sm:px-8 py-5">
+    <AdminPageBackground>
+    <div className="min-h-screen">
+      <header className="border-b border-white/10 bg-[#102B46]/75 px-5 py-5 text-white backdrop-blur-md sm:px-8">
         <button
           type="button"
           onClick={() => navigate("/admin/dashboard")}
-          className="flex items-center gap-2 text-sm text-gray-500 hover:text-[#123b32]"
+          className="flex items-center gap-2 text-sm text-slate-200/75 hover:text-[#D5AD65]"
         >
           <ArrowLeft size={17} />
           Back to Dashboard
         </button>
 
-        <h1 className="text-2xl font-bold text-gray-900 mt-4">
+        <h1 className="mt-4 text-2xl font-bold text-white">
           Add New Product
         </h1>
-        <p className="text-sm text-gray-500 mt-1">
+        <p className="mt-1 text-sm text-slate-200/70">
           Add a new product to your export catalogue.
         </p>
       </header>
@@ -189,8 +213,9 @@ function AddProduct() {
                 value={form.name}
                 onChange={handleChange}
                 required
+                minLength={2}
                 placeholder="e.g. Premium Ceylon Cinnamon"
-                className="w-full h-11 px-4 border border-gray-200 rounded-lg outline-none focus:border-[#123b32]"
+                className="h-11 w-full rounded-lg border border-gray-200 px-4 outline-none focus:border-[#102B46] focus:ring-2 focus:ring-[#D5AD65]/40"
               />
             </div>
 
@@ -202,12 +227,21 @@ function AddProduct() {
                 name="category"
                 value={form.category}
                 onChange={handleChange}
-                className="w-full h-11 px-4 border border-gray-200 rounded-lg outline-none focus:border-[#123b32]"
+                required
+                className="h-11 w-full rounded-lg border border-gray-200 px-4 outline-none focus:border-[#102B46] focus:ring-2 focus:ring-[#D5AD65]/40"
               >
-                <option value="Coconut Products">Coconut Products</option>
-                <option value="Rubber Products">Rubber Products</option>
-                <option value="Ceylon Cinnamon">Ceylon Cinnamon</option>
-                <option value="Spices">Spices</option>
+                <option value="" disabled>Choose a category</option>
+                <option value="Ceylon Tea &amp; Beverage Products">Ceylon Tea &amp; Beverage Products</option>
+                <option value="Ceylon Cinnamon Products">Ceylon Cinnamon Products</option>
+                <option value="Spices &amp; Agricultural Products">Spices &amp; Agricultural Products</option>
+                <option value="Coconut-Based Products">Coconut-Based Products</option>
+                <option value="Food &amp; Food Ingredients">Food &amp; Food Ingredients</option>
+                <option value="Apparel &amp; Textile Products">Apparel &amp; Textile Products</option>
+                <option value="Rubber &amp; Industrial Products">Rubber &amp; Industrial Products</option>
+                <option value="Packaging Materials">Packaging Materials</option>
+                <option value="Handicrafts &amp; Lifestyle Products">Handicrafts &amp; Lifestyle Products</option>
+                <option value="Herbal Products">Herbal Products</option>
+                <option value="Other Products Based on Buyer Requirements">Other Products Based on Buyer Requirements</option>
               </select>
             </div>
 
@@ -222,7 +256,7 @@ function AddProduct() {
                 required
                 rows={2}
                 placeholder="A short introduction to this product..."
-                className="w-full p-4 border border-gray-200 rounded-lg outline-none focus:border-[#123b32]"
+                className="w-full rounded-lg border border-gray-200 p-4 outline-none focus:border-[#102B46] focus:ring-2 focus:ring-[#D5AD65]/40"
               />
             </div>
 
@@ -237,7 +271,7 @@ function AddProduct() {
                 required
                 rows={5}
                 placeholder="Provide detailed product information..."
-                className="w-full p-4 border border-gray-200 rounded-lg outline-none focus:border-[#123b32]"
+                className="w-full rounded-lg border border-gray-200 p-4 outline-none focus:border-[#102B46] focus:ring-2 focus:ring-[#D5AD65]/40"
               />
             </div>
 
@@ -245,13 +279,22 @@ function AddProduct() {
               <label className="block text-sm font-medium mb-2">
                 Minimum Order Quantity
               </label>
-              <input
-                name="minimumOrderQuantity"
-                value={form.minimumOrderQuantity}
-                onChange={handleChange}
-                placeholder="e.g. 100 kg"
-                className="w-full h-11 px-4 border border-gray-200 rounded-lg outline-none focus:border-[#123b32]"
-              />
+              <div className="flex">
+                <input
+                  type="number"
+                  min="0.01"
+                  step="any"
+                  name="minimumOrderQuantity"
+                  value={form.minimumOrderQuantity}
+                  onChange={handleChange}
+                  required
+                  placeholder="e.g. 100"
+                  className="h-11 w-full rounded-l-lg border border-gray-200 px-4 outline-none focus:border-[#102B46] focus:ring-2 focus:ring-[#D5AD65]/40"
+                />
+                <span className="flex h-11 items-center rounded-r-lg border border-l-0 border-gray-200 bg-gray-100 px-4 text-sm font-semibold text-gray-700">
+                  Kg
+                </span>
+              </div>
             </div>
           </section>
 
@@ -265,8 +308,8 @@ function AddProduct() {
               The first image will be the main product image.
             </p>
 
-            <label className="flex flex-col items-center justify-center gap-3 border-2 border-dashed border-gray-300 rounded-xl p-10 cursor-pointer hover:border-[#123b32] transition">
-              <Upload size={28} className="text-[#123b32]" />
+            <label className="flex cursor-pointer flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed border-gray-300 p-10 transition hover:border-[#D5AD65]">
+              <Upload size={28} className="text-[#102B46]" />
               <span className="text-sm font-medium text-gray-700">
                 Click to select product images
               </span>
@@ -283,7 +326,7 @@ function AddProduct() {
             </label>
 
             {images.length > 0 && (
-              <p className="text-sm text-[#123b32] font-medium">
+              <p className="text-sm font-medium text-[#102B46]">
                 {images.length} image(s) selected
               </p>
             )}
@@ -313,7 +356,7 @@ function AddProduct() {
               <button
                 type="button"
                 onClick={addSpecification}
-                className="flex items-center gap-1 text-sm font-medium text-[#123b32]"
+                className="flex items-center gap-1 text-sm font-medium text-[#102B46] hover:text-[#9A6A1F]"
               >
                 <Plus size={17} />
                 Add Specification
@@ -328,7 +371,7 @@ function AddProduct() {
                     handleSpecificationChange(index, "label", e.target.value)
                   }
                   placeholder="Label (e.g. Origin)"
-                  className="w-1/2 h-11 px-3 border border-gray-200 rounded-lg outline-none focus:border-[#123b32]"
+                  className="h-11 w-1/2 rounded-lg border border-gray-200 px-3 outline-none focus:border-[#102B46] focus:ring-2 focus:ring-[#D5AD65]/40"
                 />
 
                 <input
@@ -337,7 +380,7 @@ function AddProduct() {
                     handleSpecificationChange(index, "value", e.target.value)
                   }
                   placeholder="Value (e.g. Sri Lanka)"
-                  className="w-1/2 h-11 px-3 border border-gray-200 rounded-lg outline-none focus:border-[#123b32]"
+                  className="h-11 w-1/2 rounded-lg border border-gray-200 px-3 outline-none focus:border-[#102B46] focus:ring-2 focus:ring-[#D5AD65]/40"
                 />
 
                 {specifications.length > 1 && (
@@ -361,7 +404,7 @@ function AddProduct() {
                 name="isFeatured"
                 checked={form.isFeatured}
                 onChange={handleChange}
-                className="w-4 h-4 accent-[#123b32]"
+                className="h-4 w-4 accent-[#D5AD65]"
               />
               <span className="text-sm font-medium text-gray-700">
                 Feature this product on the homepage
@@ -384,7 +427,7 @@ function AddProduct() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full h-12 bg-[#123b32] hover:bg-[#194b40] disabled:opacity-60 text-white font-semibold rounded-lg transition"
+            className="h-12 w-full rounded-lg bg-[#D5AD65] font-semibold text-[#102B46] transition hover:bg-[#E5C58D] disabled:opacity-60"
           >
             {loading ? "Uploading & Saving Product..." : "Save Product"}
           </button>
@@ -392,6 +435,7 @@ function AddProduct() {
         </form>
       </main>
     </div>
+    </AdminPageBackground>
   );
 }
 

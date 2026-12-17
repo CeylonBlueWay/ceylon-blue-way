@@ -3,6 +3,7 @@ const router = express.Router();
 
 const {
   getProducts,
+  getAllProductsAdmin,
   getProductById,
   createProduct,
   updateProduct,
@@ -13,6 +14,7 @@ const protectAdmin = require("../middleware/protectAdmin");
 
 // Public routes
 router.get("/", getProducts);
+router.get("/admin", protectAdmin, getAllProductsAdmin);
 router.get("/:id", getProductById);
 
 // Admin protected routes

@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { LockKeyhole, Mail, ArrowLeft, ShieldCheck } from "lucide-react";
+import AdminPageBackground from "../components/layout/AdminPageBackground";
 
 function AdminLogin() {
   const navigate = useNavigate();
@@ -14,6 +15,19 @@ function AdminLogin() {
   const handleLogin = async (e) => {
     e.preventDefault();
     setError("");
+
+    const normalizedEmail = email.trim();
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailPattern.test(normalizedEmail)) {
+      setError("Please enter a valid email address.");
+      return;
+    }
+
+    if (!password.trim()) {
+      setError("Password is required.");
+      return;
+    }
+
     setLoading(true);
 
     try {
@@ -24,7 +38,7 @@ function AdminLogin() {
           headers: {
             "Content-Type": "application/json",
           },
-          body: JSON.stringify({ email, password }),
+          body: JSON.stringify({ email: normalizedEmail, password }),
         }
       );
 
@@ -44,125 +58,128 @@ function AdminLogin() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f7f8f6] flex items-center justify-center px-4 py-12">
-      <div className="w-full max-w-md">
+    <AdminPageBackground>
+      <div className="flex min-h-screen items-center justify-center px-4 py-12">
+        <div className="w-full max-w-md">
 
-        <button
-          onClick={() => navigate("/")}
-          className="flex items-center gap-2 text-sm text-gray-500 hover:text-gray-900 mb-8 transition"
-        >
-          <ArrowLeft size={16} />
-          Back to website
-        </button>
+          <button
+            onClick={() => navigate("/")}
+            className="mb-8 flex items-center gap-2 text-sm text-slate-200/80 transition hover:text-[#D5AD65]"
+          >
+            <ArrowLeft size={16} />
+            Back to website
+          </button>
 
-        <div className="bg-white border border-gray-200 rounded-2xl shadow-sm p-8 sm:p-10">
+          <div className="rounded-2xl border border-white/15 bg-white p-8 shadow-2xl sm:p-10">
 
-          <div className="flex items-center gap-3 mb-10">
-            <div className="w-12 h-12 rounded-xl bg-[#123b32] flex items-center justify-center">
-              <span className="text-white font-bold text-xl">CB</span>
+            <div className="mb-10 flex items-center gap-3">
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#102B46]">
+                <span className="text-xl font-bold text-[#D5AD65]">CB</span>
+              </div>
+
+              <div>
+                <h1 className="text-lg font-bold text-gray-900">
+                  CEYLON BLUE WAY
+                </h1>
+                <p className="text-xs tracking-widest text-gray-500">
+                  INTERNATIONAL EXPORTS
+                </p>
+              </div>
             </div>
 
-            <div>
-              <h1 className="text-lg font-bold text-gray-900">
-                CEYLON BLUE WAY
-              </h1>
-              <p className="text-xs tracking-widest text-gray-500">
-                INTERNATIONAL EXPORTS
+            <div className="mb-8">
+              <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-xl bg-[#F3E8D2]">
+                <LockKeyhole className="text-[#102B46]" size={21} />
+              </div>
+
+              <h2 className="text-2xl font-bold text-gray-900">
+                Admin Portal
+              </h2>
+
+              <p className="mt-2 text-sm text-gray-500">
+                Sign in to manage your products and buyer inquiries.
               </p>
             </div>
-          </div>
 
-          <div className="mb-8">
-            <div className="w-11 h-11 rounded-xl bg-[#eaf1ed] flex items-center justify-center mb-5">
-              <LockKeyhole className="text-[#123b32]" size={21} />
+            <form onSubmit={handleLogin} className="space-y-5">
+
+              <div>
+                <label className="mb-2 block text-sm font-medium text-gray-700">
+                  Email Address
+                </label>
+
+                <div className="relative">
+                  <Mail
+                    size={18}
+                    className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+                  />
+
+                  <input
+                    type="email"
+                    required
+                    pattern="[^@\s]+@[^@\s]+\.[^@\s]+"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="admin@example.com"
+                    className="h-12 w-full rounded-lg border border-gray-200 pl-10 pr-4 outline-none transition focus:border-[#102B46] focus:ring-2 focus:ring-[#D5AD65]/40"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="mb-2 block text-sm font-medium text-gray-700">
+                  Password
+                </label>
+
+                <div className="relative">
+                  <LockKeyhole
+                    size={18}
+                    className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+                  />
+
+                  <input
+                    type="password"
+                    required
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    placeholder="Enter your password"
+                    className="h-12 w-full rounded-lg border border-gray-200 pl-10 pr-4 outline-none transition focus:border-[#102B46] focus:ring-2 focus:ring-[#D5AD65]/40"
+                  />
+                </div>
+              </div>
+
+              {error && (
+                <div className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-600">
+                  {error}
+                </div>
+              )}
+
+              <button
+                type="submit"
+                disabled={loading}
+                className="h-12 w-full rounded-lg bg-[#D5AD65] font-semibold text-[#102B46] transition hover:bg-[#E5C58D] disabled:opacity-60"
+              >
+                {loading ? "Signing in..." : "Sign In"}
+              </button>
+
+            </form>
+
+            <div className="mt-8 flex items-center justify-center gap-2 border-t border-gray-100 pt-6">
+              <ShieldCheck size={16} className="text-[#102B46]" />
+              <p className="text-xs text-gray-500">
+                Secure access for authorized administrators only.
+              </p>
             </div>
 
-            <h2 className="text-2xl font-bold text-gray-900">
-              Admin Portal
-            </h2>
-
-            <p className="text-sm text-gray-500 mt-2">
-              Sign in to manage your products and buyer inquiries.
-            </p>
           </div>
 
-          <form onSubmit={handleLogin} className="space-y-5">
-
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
-                Email Address
-              </label>
-
-              <div className="relative">
-                <Mail
-                  size={18}
-                  className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
-                />
-
-                <input
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="admin@example.com"
-                  className="w-full h-12 pl-10 pr-4 border border-gray-200 rounded-lg outline-none focus:border-[#123b32] focus:ring-2 focus:ring-[#123b32]/10 transition"
-                />
-              </div>
-            </div>
-
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
-                Password
-              </label>
-
-              <div className="relative">
-                <LockKeyhole
-                  size={18}
-                  className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
-                />
-
-                <input
-                  type="password"
-                  required
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Enter your password"
-                  className="w-full h-12 pl-10 pr-4 border border-gray-200 rounded-lg outline-none focus:border-[#123b32] focus:ring-2 focus:ring-[#123b32]/10 transition"
-                />
-              </div>
-            </div>
-
-            {error && (
-              <div className="bg-red-50 border border-red-200 text-red-600 text-sm rounded-lg p-3">
-                {error}
-              </div>
-            )}
-
-            <button
-              type="submit"
-              disabled={loading}
-              className="w-full h-12 bg-[#123b32] hover:bg-[#194b40] disabled:opacity-60 text-white font-semibold rounded-lg transition"
-            >
-              {loading ? "Signing in..." : "Sign In"}
-            </button>
-
-          </form>
-
-          <div className="flex items-center justify-center gap-2 mt-8 pt-6 border-t border-gray-100">
-            <ShieldCheck size={16} className="text-[#123b32]" />
-            <p className="text-xs text-gray-500">
-              Secure access for authorized administrators only.
-            </p>
-          </div>
+          <p className="mt-6 text-center text-xs text-slate-300/70">
+            © {new Date().getFullYear()} Ceylon Blue Way International Pvt Ltd.
+          </p>
 
         </div>
-
-        <p className="text-center text-xs text-gray-400 mt-6">
-          © {new Date().getFullYear()} Ceylon Blue Way International Pvt Ltd.
-        </p>
-
       </div>
-    </div>
+    </AdminPageBackground>
   );
 }
 

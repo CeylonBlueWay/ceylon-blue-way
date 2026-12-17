@@ -27,7 +27,11 @@ app.use(express.json({ limit: "10kb" }));
 // API rate limiting
 const limiter = rateLimit({
   windowMs: 15 * 60 * 1000,
-  limit: 100,
+  limit: 500,
+  message: {
+    success: false,
+    message: "Too many requests, please try again later.",
+  },
   standardHeaders: "draft-8",
   legacyHeaders: false,
 });

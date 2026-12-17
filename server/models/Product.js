@@ -13,10 +13,17 @@ const productSchema = new mongoose.Schema(
       type: String,
       required: true,
       enum: [
-        "Coconut Products",
-        "Rubber Products",
-        "Ceylon Cinnamon",
-        "Spices",
+        "Ceylon Tea & Beverage Products",
+        "Ceylon Cinnamon Products",
+        "Spices & Agricultural Products",
+        "Coconut-Based Products",
+        "Food & Food Ingredients",
+        "Apparel & Textile Products",
+        "Rubber & Industrial Products",
+        "Packaging Materials",
+        "Handicrafts & Lifestyle Products",
+        "Herbal Products",
+        "Other Products Based on Buyer Requirements",
       ],
     },
 
@@ -58,6 +65,14 @@ const productSchema = new mongoose.Schema(
     minimumOrderQuantity: {
       type: String,
       default: "",
+      validate: {
+        validator(value) {
+          if (!value) return true;
+          const match = String(value).trim().match(/^([0-9]+(?:\.[0-9]+)?)\s*Kg$/i);
+          return Boolean(match && Number(match[1]) > 0);
+        },
+        message: "Minimum Order Quantity must be greater than 0 Kg.",
+      },
     },
 
     isFeatured: {

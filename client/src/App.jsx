@@ -13,6 +13,7 @@ import AdminDashboard from "./pages/AdminDashboard";
 import AddProduct from "./pages/AddProduct";
 import ManageProducts from "./pages/ManageProducts";
 import EditProduct from "./pages/EditProduct";
+import ProductDetails from "./pages/ProductDetails";
 
 import ManageInquiries from "./pages/ManageInquiries";
 
@@ -79,6 +80,11 @@ function App() {
             <ManageInquiries />
           </ProtectedRoute>
         }
+      />
+
+      <Route
+        path="/products/:id"
+        element={<ProductDetails />}
       />
     </Routes>
   );

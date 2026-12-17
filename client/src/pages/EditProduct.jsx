@@ -2,8 +2,12 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { ArrowLeft, Upload, Plus, Trash2 } from "lucide-react";
+import AdminPageBackground from "../components/layout/AdminPageBackground";
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+
+const normalizeQuantity = (value) =>
+  String(value).trim().replace(/\s*(kg)$/i, "").trim();
 
 function EditProduct() {
   const { id } = useParams();
@@ -11,7 +15,7 @@ function EditProduct() {
 
   const [form, setForm] = useState({
     name: "",
-    category: "Coconut Products",
+    category: "Coconut-Based Products",
     shortDescription: "",
     description: "",
     minimumOrderQuantity: "",
@@ -42,10 +46,10 @@ function EditProduct() {
 
         setForm({
           name: product.name || "",
-          category: product.category || "Coconut Products",
+          category: product.category || "Coconut-Based Products",
           shortDescription: product.shortDescription || "",
           description: product.description || "",
-          minimumOrderQuantity: product.minimumOrderQuantity || "",
+          minimumOrderQuantity: normalizeQuantity(product.minimumOrderQuantity || ""),
           isFeatured: product.isFeatured || false,
           isActive: product.isActive ?? true,
         });
@@ -118,6 +122,22 @@ function EditProduct() {
       return;
     }
 
+    if (!form.name.trim() || form.name.trim().length < 2) {
+      setError("Product Name must contain at least 2 characters.");
+      return;
+    }
+
+    if (!form.category) {
+      setError("Please choose a product category.");
+      return;
+    }
+
+    const quantity = Number(normalizeQuantity(form.minimumOrderQuantity));
+    if (!form.minimumOrderQuantity || !Number.isFinite(quantity) || quantity <= 0) {
+      setError("Minimum Order Quantity must be greater than 0.");
+      return;
+    }
+
     setSaving(true);
 
     try {
@@ -160,6 +180,9 @@ function EditProduct() {
 
       const productData = {
         ...form,
+        minimumOrderQuantity: form.minimumOrderQuantity
+          ? `${normalizeQuantity(form.minimumOrderQuantity)} Kg`
+          : "",
         image,
         gallery,
         specifications: specifications.filter(
@@ -191,25 +214,30 @@ function EditProduct() {
   };
 
   if (loading) {
-    return <div className="p-10 text-center">Loading product...</div>;
+    return (
+      <AdminPageBackground>
+        <p className="p-10 text-center text-white">Loading product...</p>
+      </AdminPageBackground>
+    );
   }
 
   return (
-    <div className="min-h-screen bg-[#f7f8f6]">
-      <header className="bg-white border-b border-gray-200 px-5 sm:px-8 py-5">
+    <AdminPageBackground>
+    <div className="min-h-screen">
+      <header className="border-b border-white/10 bg-[#102B46]/75 px-5 py-5 text-white backdrop-blur-md sm:px-8">
         <button
           type="button"
           onClick={() => navigate("/admin/products")}
-          className="flex items-center gap-2 text-sm text-gray-500 hover:text-[#123b32]"
+          className="flex items-center gap-2 text-sm text-slate-200/75 hover:text-[#D5AD65]"
         >
           <ArrowLeft size={17} />
           Back to Products
         </button>
 
-        <h1 className="text-2xl font-bold text-gray-900 mt-4">
+        <h1 className="mt-4 text-2xl font-bold text-white">
           Edit Product
         </h1>
-        <p className="text-sm text-gray-500 mt-1">
+        <p className="mt-1 text-sm text-slate-200/70">
           Update your export product information.
         </p>
       </header>
@@ -229,7 +257,8 @@ function EditProduct() {
                 value={form.name}
                 onChange={handleChange}
                 required
-                className="w-full h-11 px-4 border border-gray-200 rounded-lg outline-none focus:border-[#123b32]"
+                minLength={2}
+                className="h-11 w-full rounded-lg border border-gray-200 px-4 outline-none focus:border-[#102B46] focus:ring-2 focus:ring-[#D5AD65]/40"
               />
             </div>
 
@@ -241,12 +270,19 @@ function EditProduct() {
                 name="category"
                 value={form.category}
                 onChange={handleChange}
-                className="w-full h-11 px-4 border border-gray-200 rounded-lg outline-none focus:border-[#123b32]"
+                className="h-11 w-full rounded-lg border border-gray-200 px-4 outline-none focus:border-[#102B46] focus:ring-2 focus:ring-[#D5AD65]/40"
               >
-                <option value="Coconut Products">Coconut Products</option>
-                <option value="Rubber Products">Rubber Products</option>
-                <option value="Ceylon Cinnamon">Ceylon Cinnamon</option>
-                <option value="Spices">Spices</option>
+                <option value="Ceylon Tea &amp; Beverage Products">Ceylon Tea &amp; Beverage Products</option>
+                <option value="Ceylon Cinnamon Products">Ceylon Cinnamon Products</option>
+                <option value="Spices &amp; Agricultural Products">Spices &amp; Agricultural Products</option>
+                <option value="Coconut-Based Products">Coconut-Based Products</option>
+                <option value="Food &amp; Food Ingredients">Food &amp; Food Ingredients</option>
+                <option value="Apparel &amp; Textile Products">Apparel &amp; Textile Products</option>
+                <option value="Rubber &amp; Industrial Products">Rubber &amp; Industrial Products</option>
+                <option value="Packaging Materials">Packaging Materials</option>
+                <option value="Handicrafts &amp; Lifestyle Products">Handicrafts &amp; Lifestyle Products</option>
+                <option value="Herbal Products">Herbal Products</option>
+                <option value="Other Products Based on Buyer Requirements">Other Products Based on Buyer Requirements</option>
               </select>
             </div>
 
@@ -260,7 +296,7 @@ function EditProduct() {
                 onChange={handleChange}
                 required
                 rows={2}
-                className="w-full p-4 border border-gray-200 rounded-lg outline-none focus:border-[#123b32]"
+                className="w-full rounded-lg border border-gray-200 p-4 outline-none focus:border-[#102B46] focus:ring-2 focus:ring-[#D5AD65]/40"
               />
             </div>
 
@@ -274,7 +310,7 @@ function EditProduct() {
                 onChange={handleChange}
                 required
                 rows={5}
-                className="w-full p-4 border border-gray-200 rounded-lg outline-none focus:border-[#123b32]"
+                className="w-full rounded-lg border border-gray-200 p-4 outline-none focus:border-[#102B46] focus:ring-2 focus:ring-[#D5AD65]/40"
               />
             </div>
 
@@ -282,13 +318,22 @@ function EditProduct() {
               <label className="block text-sm font-medium mb-2">
                 Minimum Order Quantity
               </label>
-              <input
-                name="minimumOrderQuantity"
-                value={form.minimumOrderQuantity}
-                onChange={handleChange}
-                placeholder="e.g. 100 kg"
-                className="w-full h-11 px-4 border border-gray-200 rounded-lg outline-none focus:border-[#123b32]"
-              />
+              <div className="flex">
+                <input
+                  type="number"
+                  min="0.01"
+                  step="any"
+                  name="minimumOrderQuantity"
+                  value={form.minimumOrderQuantity}
+                  onChange={handleChange}
+                  required
+                  placeholder="e.g. 100"
+                  className="h-11 w-full rounded-l-lg border border-gray-200 px-4 outline-none focus:border-[#102B46] focus:ring-2 focus:ring-[#D5AD65]/40"
+                />
+                <span className="flex h-11 items-center rounded-r-lg border border-l-0 border-gray-200 bg-gray-100 px-4 text-sm font-semibold text-gray-700">
+                  Kg
+                </span>
+              </div>
             </div>
           </section>
 
@@ -321,8 +366,8 @@ function EditProduct() {
               ))}
             </div>
 
-            <label className="flex flex-col items-center justify-center gap-3 border-2 border-dashed border-gray-300 rounded-xl p-8 cursor-pointer hover:border-[#123b32]">
-              <Upload size={26} className="text-[#123b32]" />
+            <label className="flex cursor-pointer flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed border-gray-300 p-8 transition hover:border-[#D5AD65]">
+              <Upload size={26} className="text-[#102B46]" />
               <span className="text-sm font-medium">
                 Select additional images
               </span>
@@ -339,7 +384,7 @@ function EditProduct() {
             </label>
 
             {newImages.length > 0 && (
-              <p className="text-sm text-[#123b32]">
+              <p className="text-sm text-[#102B46]">
                 {newImages.length} new image(s) selected
               </p>
             )}
@@ -357,7 +402,7 @@ function EditProduct() {
                     { label: "", value: "" },
                   ])
                 }
-                className="flex items-center gap-1 text-sm text-[#123b32]"
+                className="flex items-center gap-1 text-sm text-[#102B46] hover:text-[#9A6A1F]"
               >
                 <Plus size={17} />
                 Add Specification
@@ -372,7 +417,7 @@ function EditProduct() {
                     handleSpecificationChange(index, "label", e.target.value)
                   }
                   placeholder="Label"
-                  className="w-1/2 h-11 px-3 border border-gray-200 rounded-lg outline-none"
+                  className="h-11 w-1/2 rounded-lg border border-gray-200 px-3 outline-none focus:border-[#102B46] focus:ring-2 focus:ring-[#D5AD65]/40"
                 />
 
                 <input
@@ -381,7 +426,7 @@ function EditProduct() {
                     handleSpecificationChange(index, "value", e.target.value)
                   }
                   placeholder="Value"
-                  className="w-1/2 h-11 px-3 border border-gray-200 rounded-lg outline-none"
+                  className="h-11 w-1/2 rounded-lg border border-gray-200 px-3 outline-none focus:border-[#102B46] focus:ring-2 focus:ring-[#D5AD65]/40"
                 />
 
                 <button
@@ -407,7 +452,7 @@ function EditProduct() {
                 name="isFeatured"
                 checked={form.isFeatured}
                 onChange={handleChange}
-                className="accent-[#123b32]"
+                className="accent-[#D5AD65]"
               />
               <span className="text-sm font-medium">
                 Featured product
@@ -420,7 +465,7 @@ function EditProduct() {
                 name="isActive"
                 checked={form.isActive}
                 onChange={handleChange}
-                className="accent-[#123b32]"
+                className="accent-[#D5AD65]"
               />
               <span className="text-sm font-medium">
                 Active product
@@ -437,7 +482,7 @@ function EditProduct() {
           <button
             type="submit"
             disabled={saving}
-            className="w-full h-12 bg-[#123b32] hover:bg-[#194b40] disabled:opacity-60 text-white font-semibold rounded-lg transition"
+            className="h-12 w-full rounded-lg bg-[#D5AD65] font-semibold text-[#102B46] transition hover:bg-[#E5C58D] disabled:opacity-60"
           >
             {saving ? "Saving Changes..." : "Update Product"}
           </button>
@@ -445,6 +490,7 @@ function EditProduct() {
         </form>
       </main>
     </div>
+    </AdminPageBackground>
   );
 }
 

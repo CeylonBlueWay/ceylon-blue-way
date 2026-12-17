@@ -9,6 +9,7 @@ import {
   Trash2,
   RefreshCw,
 } from "lucide-react";
+import AdminPageBackground from "../components/layout/AdminPageBackground";
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
@@ -73,12 +74,13 @@ function ManageProducts() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f7f8f6]">
+    <AdminPageBackground>
+    <div className="min-h-screen">
 
-      <header className="bg-white border-b border-gray-200 px-5 sm:px-8 py-5">
+      <header className="border-b border-white/10 bg-[#102B46]/75 px-5 py-5 text-white backdrop-blur-md sm:px-8">
         <button
           onClick={() => navigate("/admin/dashboard")}
-          className="flex items-center gap-2 text-sm text-gray-500 hover:text-[#123b32]"
+          className="flex items-center gap-2 text-sm text-slate-200/75 hover:text-[#D5AD65]"
         >
           <ArrowLeft size={17} />
           Back to Dashboard
@@ -86,17 +88,17 @@ function ManageProducts() {
 
         <div className="flex flex-wrap items-center justify-between gap-4 mt-4">
           <div>
-            <h1 className="text-2xl font-bold text-gray-900">
+            <h1 className="text-2xl font-bold text-white">
               Manage Products
             </h1>
-            <p className="text-sm text-gray-500 mt-1">
+            <p className="mt-1 text-sm text-slate-200/70">
               View and manage your export product catalogue.
             </p>
           </div>
 
           <button
             onClick={() => navigate("/admin/products/add")}
-            className="flex items-center gap-2 bg-[#123b32] hover:bg-[#194b40] text-white px-4 py-3 rounded-lg text-sm font-medium transition"
+            className="flex items-center gap-2 rounded-lg bg-[#D5AD65] px-4 py-3 text-sm font-medium text-[#102B46] transition hover:bg-[#E5C58D]"
           >
             <Plus size={18} />
             Add Product
@@ -108,8 +110,8 @@ function ManageProducts() {
 
         <div className="flex items-center justify-between mb-6">
           <div>
-            <p className="text-sm text-gray-500">Total products</p>
-            <h2 className="text-2xl font-bold text-gray-900">
+            <p className="text-sm text-slate-200/70">Total products</p>
+            <h2 className="text-2xl font-bold text-white">
               {products.length}
             </h2>
           </div>
@@ -117,7 +119,7 @@ function ManageProducts() {
           <button
             onClick={fetchProducts}
             disabled={loading}
-            className="flex items-center gap-2 text-sm text-[#123b32] hover:underline disabled:opacity-50"
+            className="flex items-center gap-2 text-sm text-[#E5C58D] hover:underline disabled:opacity-50"
           >
             <RefreshCw size={16} />
             Refresh
@@ -200,7 +202,7 @@ function ManageProducts() {
                       </td>
 
                       <td className="px-5 py-4">
-                        <span className="text-xs font-medium px-3 py-1 rounded-full bg-green-50 text-green-700">
+                        <span className="rounded-full bg-[#F3E8D2] px-3 py-1 text-xs font-medium text-[#7C5A21]">
                           Active
                         </span>
                       </td>
@@ -216,7 +218,7 @@ function ManageProducts() {
                             onClick={() =>
                               navigate(`/admin/products/${product._id}/edit`)
                             }
-                            className="text-blue-600 hover:text-blue-800"
+                            className="text-[#1E5367] hover:text-[#102B46]"
                             aria-label={`Edit ${product.name}`}
                           >
                             <Pencil size={18} />
@@ -242,6 +244,7 @@ function ManageProducts() {
 
       </main>
     </div>
+    </AdminPageBackground>
   );
 }
 

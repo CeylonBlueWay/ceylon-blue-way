@@ -1,5 +1,5 @@
+import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { ArrowUpRight } from "lucide-react";
 
 const navLinks = [
   { name: "Home", path: "/" },
@@ -9,11 +9,44 @@ const navLinks = [
   { name: "Contact", path: "/contact" },
 ];
 
-function Navbar() {
+function Navbar({ hideOnScroll = false }) {
   const location = useLocation();
+  const [isHidden, setIsHidden] = useState(false);
+  const lastScrollY = useRef(0);
+
+  useEffect(() => {
+    if (!hideOnScroll) {
+      return undefined;
+    }
+
+    lastScrollY.current = window.scrollY;
+
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+
+      if (currentScrollY <= 80) {
+        setIsHidden(false);
+        lastScrollY.current = currentScrollY;
+        return;
+      }
+
+      if (Math.abs(currentScrollY - lastScrollY.current) >= 8) {
+        setIsHidden(currentScrollY > lastScrollY.current);
+        lastScrollY.current = currentScrollY;
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [hideOnScroll]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[#D5AD65]/25">
+    <header
+      className={`sticky top-0 z-50 border-b border-[#D5AD65]/25 bg-[#102B46]/95 backdrop-blur-md transition-transform duration-300 ${
+        hideOnScroll && isHidden ? "-translate-y-full" : "translate-y-0"
+      }`}
+    >
       <nav className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-5 gap-y-3 px-4 py-3 xl:flex-nowrap xl:px-8 xl:py-4">
 
         {/* Brand */}
@@ -50,13 +83,6 @@ function Navbar() {
           ))}
         </div>
 
-        <Link
-          to="/contact"
-          className="hidden items-center gap-2 rounded-md bg-[#D5AD65] px-5 py-3 text-sm font-semibold text-[#102B46] transition-colors hover:bg-[#E5C58D] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white xl:flex"
-        >
-          Get In Touch
-          <ArrowUpRight size={16} />
-        </Link>
       </nav>
     </header>
   );
